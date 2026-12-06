@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Bloxy - Beranda Game</title>
+<style>
+:root{--bg:#121316;--card:#232528;--ink:#fff;--mute:#b8bcc4;--acc:#2f7bf5;--pn:rgba(18,19,22,.72);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f4f5f7;--card:#fff;--ink:#16181c;--mute:#5c6370;--pn:rgba(255,255,255,.82);color-scheme:light}}
+:root[data-theme="dark"]{--bg:#121316;--card:#232528;--ink:#fff;--mute:#b8bcc4;--pn:rgba(18,19,22,.72);color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+header{display:flex;align-items:center;gap:18px;padding:14px 18px}
+.logo{font-size:26px;letter-spacing:1px}.logo i{color:var(--acc);font-style:normal}
+.sp{flex:1}.ic{font-size:24px;cursor:pointer}
+main{padding:0 18px 100px}
+.tab{text-align:center;color:var(--mute);padding:10px 0;border-bottom:2px solid var(--ink);margin-bottom:18px}
+h2{font-size:21px;margin:18px 0 12px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.gc{cursor:pointer}
+.th{aspect-ratio:16/9;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:50px;overflow:hidden}
+.th.big{font-size:84px;aspect-ratio:16/10}
+.gt{font-weight:700;margin-top:8px;font-size:15px;line-height:1.3}
+.gr{color:var(--mute);font-size:14px;margin-top:3px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--bg);border-top:1px solid var(--card);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;background:none;border:0;color:var(--mute);padding:10px 0 8px;font-size:12px}
+nav button b{display:block;font-size:24px;font-weight:400}
+nav button.on{color:var(--ink)}
+.tr{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:14px;padding:10px;margin-bottom:10px;cursor:pointer}
+.tr .n{font-size:20px;font-weight:800;width:26px;text-align:center}
+.tr .th{width:84px;flex:none;font-size:34px}
+#pv{display:flex;flex-direction:column;align-items:center;gap:3px;margin:18px 0}
+#ph{width:62px;height:62px;border-radius:8px}#pb{width:96px;height:80px;border-radius:8px}
+#pl{width:70px;height:60px;border-radius:6px;background:#2fc77a}
+.sw{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 16px}
+.sw button{width:42px;height:42px;border-radius:50%;border:3px solid var(--card)}
+#log{height:52vh;overflow:auto;background:var(--card);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.m b{display:block;font-size:12px;color:var(--mute)}.m.me{align-self:flex-end;text-align:right}
+.m span{background:var(--bg);padding:6px 11px;border-radius:12px;display:inline-block}
+.cr{display:flex;gap:8px;margin-top:10px}
+.cr input{flex:1;padding:12px;border-radius:12px;border:0;background:var(--card);color:var(--ink);font-size:16px}
+.cr button,.ov button{background:var(--acc);color:#fff;border:0;border-radius:12px;padding:12px 20px;font-weight:800;font-size:16px}
+#toast{position:fixed;top:20%;left:50%;transform:translateX(-50%);background:var(--pn);color:var(--ink);padding:8px 18px;border-radius:12px;font-weight:700;opacity:0;transition:opacity .3s;pointer-events:none;z-index:99;white-space:nowrap}
+#game{position:fixed;inset:0;background:#87ceeb;display:none;z-index:50;touch-action:none;user-select:none;-webkit-user-select:none;color:#fff}
+#gw{position:absolute;inset:0}#gw canvas{display:block;width:100%;height:100%}
+.chip{background:rgba(20,24,40,.62);padding:6px 12px;border-radius:10px;font-weight:700;font-size:15px}
+#gh{position:absolute;top:calc(env(safe-area-inset-top,0px) + 10px);left:10px;display:flex;gap:8px}
+#x{position:absolute;top:calc(env(safe-area-inset-top,0px) + 10px);right:10px;background:rgba(20,24,40,.62);color:#fff;border:0;border-radius:10px;padding:6px 14px;font-weight:800;font-size:15px}
+#joy{position:absolute;left:calc(env(safe-area-inset-left,0px) + 24px);bottom:calc(env(safe-area-inset-bottom,0px) + 28px);width:120px;height:120px;border-radius:50%;background:rgba(20,24,40,.5);display:none}
+#knob{position:absolute;left:35px;top:35px;width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.75)}
+#jb{position:absolute;right:calc(env(safe-area-inset-right,0px) + 28px);bottom:calc(env(safe-area-inset-bottom,0px) + 44px);width:88px;height:88px;border-radius:50%;background:var(--acc);border:0;color:#fff;font-weight:800;display:none}
+.ov{position:absolute;inset:0;background:rgba(10,14,30,.75);display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:24px;z-index:5}
+.ov p{margin:0;font-size:20px;font-weight:700;max-width:320px}
+.ov .o2{background:#555}
+.fs{position:absolute;inset:0;background:linear-gradient(#7fd4ff,#1b7fd1 55%,#0b4f8e);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px}
+.fm{font-size:110px;line-height:1}.fl{font-size:22px;font-weight:800;min-height:30px;text-align:center;padding:0 16px}
+.bar{position:relative;width:min(86vw,420px);height:34px;background:rgba(0,0,0,.4);border-radius:17px;overflow:hidden}
+.zn{position:absolute;top:0;bottom:0;background:#2fd06b}.mk{position:absolute;top:0;bottom:0;width:8px;margin-left:-4px;background:#fff}
+.fs button{background:#ff9f43;color:#222;border:0;border-radius:16px;padding:16px 40px;font-size:22px;font-weight:900}
+.o2{background:#555!important;color:#fff!important}
+.wal{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:8px}.wal>div{background:var(--card);border-radius:14px;padding:12px}.wal b{font-size:22px}
+#gn{width:100%;padding:12px;border-radius:12px;border:0;background:var(--card);color:var(--ink);font-size:16px;margin:10px 0}
+.tools{display:flex;gap:8px;margin:10px 0;flex-wrap:wrap}.tools button{width:48px;height:48px;border-radius:12px;border:3px solid transparent;background:var(--card);font-size:24px}.tools button.on{border-color:var(--acc)}
+#ec{width:100%;aspect-ratio:12/5;border-radius:12px;touch-action:none;display:block}
+.cr button.s{padding:8px 14px;font-size:14px}
+#v-av button{font-family:inherit;color:inherit}#v-av #stage{position:relative;height:34vh;min-height:220px;max-height:320px;flex:none;background:linear-gradient(160deg,#ffe3ee,#fff)}#v-av #cv{width:100%;height:100%;display:block;touch-action:none}#v-av .sb{position:absolute;bottom:10px;border:0;border-radius:16px;padding:8px 14px;font-weight:700;font-size:13px;background:rgba(255,255,255,.9);color:#222}#v-av .sb.l{left:10px}#v-av .sb.r{right:10px;background:var(--pk);color:#fff}#v-av #tb{position:absolute;top:10px;left:50%;transform:translateX(-50%);background:rgba(255,255,255,.92);color:#222;border-radius:14px;padding:6px 12px;font-size:13px;font-weight:700;white-space:nowrap}#v-av #tb u{color:var(--pk);margin-left:8px}#v-av .tabs{display:flex;flex:none;border-bottom:1px solid var(--gr)}#v-av .tabs button{flex:1;background:none;border:0;padding:12px 0;font-weight:700;color:var(--mu);border-bottom:3px solid transparent}#v-av .tabs button.on{color:var(--tx);border-color:var(--pk)}#v-av h3{margin:16px 0 10px;font-size:18px}#v-av .mu{color:var(--mu)}#v-av .sr{display:flex;gap:8px;background:var(--gr);border-radius:22px;padding:0 14px;align-items:center}#v-av .sr input{flex:1;border:0;background:none;padding:12px 0;font-size:16px;color:var(--tx);outline:0}#v-av .sr button{border:0;background:none;font-size:16px;color:var(--mu)}#v-av .tt{display:flex;gap:18px;margin:12px 0 6px;overflow-x:auto}#v-av .tt button{background:none;border:0;padding:6px 0;font-weight:700;color:var(--mu);border-bottom:3px solid transparent;white-space:nowrap;font-size:15px}#v-av .tt button.on{color:var(--tx);border-color:var(--pk)}#v-av .chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0}#v-av .ch{border:0;background:var(--gr);border-radius:16px;padding:7px 14px;font-size:13px;font-weight:600;white-space:nowrap}#v-av .ch.on{background:var(--pk);color:#fff}#v-av .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}#v-av .hr{display:flex;gap:12px;overflow-x:auto;padding-bottom:4px}#v-av .hr .cd{width:136px;flex:none}#v-av .cd{background:var(--gr);border-radius:16px;padding:8px}#v-av .tm{position:relative;aspect-ratio:1;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:46px;cursor:pointer}#v-av .tm i{position:absolute;top:6px;right:6px;background:var(--pk);color:#fff;border-radius:50%;width:20px;height:20px;font-size:12px;font-style:normal;display:flex;align-items:center;justify-content:center}#v-av .nm{font-weight:700;font-size:14px;margin-top:8px;line-height:1.2}#v-av .by{font-size:12px;color:var(--mu);margin:2px 0 8px}#v-av .cd button{width:100%;border:2px solid var(--pk);background:var(--bg);color:var(--pk);border-radius:18px;padding:7px 0;font-weight:800;font-size:14px}#v-av .cd button.fr{background:var(--pk);color:#fff}#v-av .cd button.own{border-color:var(--mu);color:var(--mu)}#v-av .cd button.on{background:var(--pl);border-color:var(--pl);color:var(--pk)}#v-av .mi{width:84px;flex:none;text-align:center;font-size:12px;font-weight:600}#v-av .mi .tm{font-size:34px;border:3px solid transparent}#v-av .mi.on .tm{border-color:var(--pk)}#v-av .mi span{display:block;margin-top:4px}#v-av .cr2{display:flex;gap:10px;margin-top:20px}#v-av .big,#v-av .cr2 button{flex:1;border:0;background:var(--gr);border-radius:14px;padding:14px;font-weight:800;font-size:15px;width:100%;margin-top:10px}#v-av .pk{background:var(--pk)!important;color:#fff!important}#v-av .wc{background:var(--pl);border-radius:18px;padding:20px;text-align:center}#v-av .wc b{font-size:38px;color:var(--pk);display:block}#v-av .note{font-size:12px;margin-top:12px}#v-av .hi{padding:10px 4px;border-bottom:1px solid var(--gr);font-size:14px}#v-av{--pk:#ff6fa8;--pl:#3a2230;--gr:var(--card);--tx:var(--ink);--mu:var(--mute)}@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) #v-av{--pl:#ffe3ee}}#v-av #stage{position:sticky;top:0;z-index:4;border-radius:16px;overflow:hidden;margin-bottom:6px}#v-av .tabs button{font-size:12px}#v-av .cd button,#v-av .tabs button,#v-av .ch{cursor:pointer}
+
+#auth,#cr,#cp{position:fixed;inset:0;z-index:90;display:none;background:var(--bg)}
+#auth{align-items:center;justify-content:center;overflow:auto;padding:20px}
+.ab{width:min(380px,100%);display:flex;flex-direction:column;gap:10px}
+.ab .logo{text-align:center;font-size:34px}.ab p{margin:0;text-align:center;color:var(--mute);font-size:14px}
+.ab input[type=text],.ab input[type=password]{padding:13px;border-radius:12px;border:0;background:var(--card);color:var(--ink);font-size:16px;width:100%}
+.ab button{border:0;border-radius:12px;padding:13px;font-weight:800;font-size:16px;background:var(--card);color:var(--ink)}
+.ab button.pri,.ab .t button.on{background:var(--acc);color:#fff}
+.ab .t{display:flex;gap:8px}.ab .t button{flex:1}
+.ab label{font-size:13px;color:var(--mute);display:flex;gap:8px;align-items:center}
+#asv{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}#asv button{padding:6px 12px;font-size:13px;border-radius:16px}
+#amsg{min-height:20px;text-align:center;color:#ff6b6b;font-size:14px}
+#cr,#cp{flex-direction:column}.ct{display:flex;align-items:center;gap:10px;padding:8px 12px;padding-top:calc(env(safe-area-inset-top,0px) + 8px);background:var(--card)}
+.ct button{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-weight:800}#crh,#cph{flex:1;min-height:0}
+.cb{background:linear-gradient(135deg,#2f7bf5,#a55eea);color:#fff;border-radius:14px;padding:14px 16px;font-weight:800;margin-bottom:14px;cursor:pointer;display:block;border:0;width:100%;text-align:left;font-size:15px}
+.fv{position:absolute;top:6px;right:8px;font-size:20px;text-shadow:0 1px 4px #000}.pb{position:absolute;right:8px;bottom:8px;background:#2fc77a;color:#04210f;font-size:13px;font-weight:800;padding:5px 12px;border-radius:16px}
+.srch{width:100%;padding:12px;border-radius:12px;border:0;background:var(--card);color:var(--ink);font-size:16px;margin-bottom:6px}
+
+/* Bloxy player search cards */
+#friendResults{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#friendResults .player-card{display:flex;flex-direction:column;min-width:0;gap:0}
+#friendResults .player-avatar{height:auto;aspect-ratio:1/1;border-radius:15px;background:linear-gradient(145deg,#c8c1d1,#eee8f2);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+#friendResults .player-avatar .body{position:relative;width:42%;height:48%;margin-top:18%;background:var(--shirt,#1686bd);border-radius:12px 12px 7px 7px;box-shadow:inset -9px 0 rgba(0,0,0,.12)}
+#friendResults .player-avatar .head{position:absolute;top:12%;width:30%;height:31%;border-radius:35% 35% 42% 42%;background:#f0d0a8;z-index:1;box-shadow:inset -5px 0 rgba(0,0,0,.08)}
+#friendResults .player-avatar .hair{position:absolute;top:8%;width:32%;height:15%;border-radius:60% 60% 20% 20%;background:var(--hair,#76502f);z-index:2}
+#friendResults .player-avatar .legs{position:absolute;top:64%;width:12%;height:22%;background:#20232b;border-radius:2px 2px 5px 5px}
+#friendResults .player-avatar .legs.l{margin-left:-14%}.player-avatar .legs.r{margin-left:14%}
+#friendResults .player-name{font-weight:800;font-size:15px;margin-top:9px;overflow-wrap:anywhere}
+#friendResults .player-handle{font-size:13px;color:var(--mute);margin-top:2px;overflow-wrap:anywhere}
+#friendResults .add-friend{margin-top:9px;width:100%;border:0;border-radius:10px;background:#17181c;color:white;padding:10px;font-weight:800;font-size:14px}
+#friendResults .add-friend:disabled{background:#2f9d69;color:#fff}
+#friendList .friend-avatar{width:48px;height:48px;flex:none;border-radius:12px;background:linear-gradient(145deg,#c8c1d1,#eee8f2);display:grid;place-items:center;font-size:27px}
+@media(max-width:360px){#friendResults{gap:9px}#friendResults .player-name{font-size:13px}}
+
+</style>
+</head>
+<body>
+<header><span class="ic" id="acb" onclick="acOpen()" title="Akun">👤</span><b class="logo">BL<i>O</i>XY</b><span class="sp"></span><span class="chip" id="rb" style="color:#fff;background:#2fa05a">R$ 0</span><span class="ic" onclick="srch()">🔍</span><span class="ic" onclick="toast('Tidak ada notifikasi')">🔔</span></header>
+<main>
+<section class="view" id="v-home"><div class="tab" id="hi">Untukmu</div><button class="cb" onclick="crOpen()">🧊 Bloxy Studio 3D — buat &amp; terbitkan game ›</button><input id="hs" class="srch" placeholder="🔍 Cari game…" autocomplete="off">
+<div id="hx"></div><div id="hd"><h2>Direkomendasikan untukmu</h2><div id="big"></div>
+<h2>Direkomendasikan untukmu</h2><div class="row2" id="small"></div>
+<h2>Lanjutkan ›</h2><div class="row2" id="cont"></div><div id="hy"></div></div></section>
+<section class="view" id="v-top" hidden><h2>Teratas hari ini</h2><div id="tl"></div></section>
+<section class="view" id="v-av" hidden>
+<div id="stage"><canvas id="cv"></canvas><button class="sb l" id="rs">↺ Reset</button><button class="sb r" id="sv">💾 Simpan</button><div id="tb" hidden></div></div>
+<div class="tabs"><button data-t="shop" class="on">Marketplace</button><button data-t="inv">Inventaris</button><button data-t="cust">Kustomisasi</button><button data-t="wallet">Dompet</button></div>
+<section id="v-shop"><div class="sr"><span>🔍</span><input id="q" placeholder="Cari item avatar" autocomplete="off"><button id="qx" hidden>✕</button></div>
+<div class="tt" id="tt"></div><div class="chips" id="cc"></div><div class="chips" id="pc"></div><div id="res"></div></section>
+<section id="v-cust" hidden></section>
+<section id="v-inv" hidden><h3>Inventaris</h3><div class="chips" id="ic"></div><div class="grid" id="ig" style="margin-top:10px"></div></section>
+<section id="v-wallet" hidden><div class="wc"><span class="mu">Saldo kamu</span><b id="wbal">R$ 0</b></div>
+<button class="big pk" id="dly">🎁 Klaim bonus harian +R$ 100</button><button class="big" id="tmr">⏱ Bonus +R$ 20</button>
+<p class="mu note">R$ adalah mata uang virtual simulasi di dalam app ini, bukan Robux asli.</p><h3>Riwayat</h3><div id="hist"></div></section>
+</section>
+<section class="view" id="v-friends" hidden><h2>👥 Teman &amp; Mabar</h2><div style="background:var(--card);padding:14px;border-radius:14px;margin-bottom:14px"><h3 style="margin:0 0 8px">🎮 Mabar dengan Teman</h3><p style="color:var(--mute);font-size:13px">Cari pemain Bloxy, tambahkan sebagai teman, lalu ajak mabar.</p><div id="friendMabarNotice" class="gr">Pencarian pemain memakai direktori Bloxy Online Server.</div></div><div style="background:var(--card);padding:14px;border-radius:14px;margin-bottom:14px"><b>🔎 Cari Username</b><div class="cr"><input id="friendSearch" placeholder="Masukkan username teman…" maxlength="16"><button id="friendFind">Cari</button></div><div id="friendResults" style="margin-top:10px"></div></div><h3>Teman Saya</h3><div id="friendList"></div><div style="margin-top:16px;background:var(--card);border-radius:14px;padding:12px;color:var(--mute);font-size:13px">ℹ️ Pencarian pemain dan pertemanan memakai server Bloxy Online. Fitur Join Game lintas perangkat memerlukan sistem game multiplayer yang terpisah.</div></section>
+<section class="view" id="v-chat" hidden><h2>Chat Lobi</h2><div id="log"></div><div class="cr"><input id="ci" placeholder="Ketik pesan..." maxlength="80"><button id="send">Kirim</button></div></section>
+<section class="view" id="v-studio" hidden><h2>Studio</h2><button class="cb" onclick="crOpen()">🧊 Buka Bloxy Studio 3D (Editor + Publish)</button>
+<div class="wal"><div><div class="gr">Saldo Robux</div><b id="wb">R$ 0</b></div><div><div class="gr">Pendapatan kreator</div><b id="wt">R$ 0</b></div></div>
+<p class="gr">Terbitkan game, pemain bot akan datang, dan kamu dapat R$. Catatan: R$ di sini mata uang simulasi dalam app ini, bukan Robux asli.</p>
+<input id="gn" placeholder="Nama game kamu" maxlength="30"><b>Warna blok</b><div class="sw" id="s3"></div>
+<b>Alat (ketuk atau seret di kanvas)</b><div class="tools" id="tools"></div>
+<canvas id="ec" width="720" height="300"></canvas>
+<div class="cr"><button id="tst">▶ Coba</button><button id="pub">🚀 Terbitkan</button><button class="o2" id="clr">Reset</button></div>
+<h2>Game Saya</h2><div id="mine"></div></section>
+</main>
+<nav><button class="on" data-v="home"><b>🏠</b>Beranda</button><button data-v="friends"><b>👥</b>Teman</button><button data-v="top"><b>📊</b>Teratas</button><button data-v="av"><b>🧑</b>Avatar</button><button data-v="studio"><b>🛠️</b>Studio</button><button data-v="chat"><b>💬</b>Chat</button></nav>
+<div id="toast"></div>
+<div id="game"><div id="gw"></div>
+<div id="gh"><div class="chip" id="h1"></div><div class="chip" id="h2"></div></div>
+<button id="x">✕ Keluar</button>
+<div id="joy"><div id="knob"></div></div><button id="jb">LONCAT</button>
+<div class="ov" id="gres"><p id="rt"></p><button id="again">MAIN LAGI</button><button class="o2" id="out">Keluar</button></div></div>
+
+<div id="auth"><div class="ab">
+<div class="logo">BL<i>O</i>XY</div><p id="ainfo"></p>
+<div class="t"><button id="atl" class="on">Masuk</button><button id="atr">Buat Akun</button></div>
+<input id="au" type="text" placeholder="Nama pengguna" maxlength="16" autocomplete="username" autocapitalize="off">
+<input id="ap" type="password" placeholder="Kata sandi (min. 4 karakter)" autocomplete="current-password">
+<input id="ap2" type="password" placeholder="Ulangi kata sandi" autocomplete="new-password" hidden>
+<label id="agl" hidden><input type="checkbox" id="ag" checked> Bawa data tamu (R$, game, avatar) ke akun baru</label>
+<button id="ago" class="pri">Masuk</button>
+<div id="amsg"></div>
+<p id="asl" hidden>Akun di perangkat ini:</p><div id="asv"></div>
+<button id="aguest">Lanjut sebagai Tamu</button>
+<button id="aout" hidden>Keluar dari akun</button><button id="ac1
